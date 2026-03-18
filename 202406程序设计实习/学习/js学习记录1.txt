@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    hello
+    <script>
+    //1.输入与输出
+    document.write('hello world')
+    //这是一个弹窗alert('hello world')
+    //输入：prompt('请输入您的名字：')
+    //2.变量获取与输出
+    /*let name = prompt("请输出你的名字：")
+    document.write(name)*/
+    //3.多个变量的获取与输出
+    /*let name = prompt("请输出你的名字：")
+    let age  = prompt("请输出你的年龄：")
+    let gender = prompt("请输出你的性别：")
+    document.write(name,age,gender)*/
+    //4.数组
+    let arr = [10,20,30,40]
+    document.write(arr)
+    document.write(arr[1])
+    document.write(arr.length)//输出数组的长度
+    //5.Const定义的常量不允许重新赋值，声明的时候必须赋值
+    //6.数据类型分为两大类：
+    //基本数据类型：number数字型、string字符串型、boolen布尔型、undefined未定义型、null空类型
+    //引用数据类型：object对象
+    //数学运算符：+、-、*、/、%
+    //7.if条件语句
+    let a = prompt("请输入一个数：")
+    let b = prompt("请输入一个数：")
+    if (a > b)
+    {
+        alert('两个数之间最大的数是：${a}')
+    }
+   
+
+    </script>
+</body>
+</html>

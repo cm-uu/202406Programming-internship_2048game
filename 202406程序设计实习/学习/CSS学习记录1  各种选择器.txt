@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        /*元组选择器*/
+        p{
+            color:aqua;
+            font-size: 34px;
+        }
+        /*类选择器*/
+        .family{
+            color:darkorange;
+            font-size: 34px;
+        }
+        /*id选择器*/
+        #bbbb{
+            color:aquamarine;
+            font: size 45px;
+        }
+        /*通用选择器*/
+        *{
+            font-family: "KaiTi"
+        }
+        /*子元素选择器*/
+        .fff > .son{
+            color:blue;
+            font-size:23px;
+        }
+        /*后代元素选择器*/
+        .fff p{
+            color:chartreuse;
+        }
+        /*相邻选择器示例*/
+        h3 + p{
+            color:deepskyblue;
+            background-color: darksalmon;
+        }
+        /*伪类选择器*/
+        .eee:hover{
+            background-color: azure;
+        }
+
+
+
+
+
+    </style>
+</head>
+<body>
+    <p>这是一个段 落标签</p>
+    <h1 class="family">这是一个一级标签</h1>
+    <h2 id="bbbb">这是一个二级标签</h2>
+    
+    <div class="fff">
+        <p class = 'son'>这是一个子元素选择器示例</p>
+        <div>
+            <p class = 'grandson'>这是一个后代选择器示例</p>
+        </div>
+    </div>
+
+    <p>这是一个普通的p标签</p>
+    <h3>这是一个三级标签</h3>
+    <p>这是一个相邻选择器示例</p>
+
+    <p class = 'eee'>这是一个伪类选择器示例</p>
+
+    
+</body>
+
+</html>

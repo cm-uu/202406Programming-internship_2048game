@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .eee{
+            background-color: aqua;
+            font-size:26px;
+            display:inline-block;/*块级元素转化为行内块元素*/
+            border: solid yellowgreen ;/*solid:实线、dashed:虚线、dotted:点缀、double*/
+            border-width: 10px;
+            /*遵循上右下左的顺序，没有的值找对应的边的值。同理，任何一个属性都可以添加四个值*/
+            /*border-left:red ;*/
+            padding:50px;/*内边距*/
+            margin:50px;/*外边距*/
+            
+        }
+    </style>
+</head>
+<body>
+    <div class = 'eee'>这是一个盒子模型</div>
+    
+</body>
+</html>

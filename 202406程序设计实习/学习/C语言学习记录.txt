@@ -1,0 +1,524 @@
+一.基本语法
+1.数据类型
+char   字符类型
+int、long、longlong、float、double、
+2.常量
+整型常量：十进制、八进制、十六进制
+实型常量：即实数。包括小数形式和指数形式：如：1.1E4，e或者E之前必须有数字，之后的指数部分必须是整数
+字符型常量：“A”：65，“a“：97，"A"+5 = 70
+字符串常量：
+符号常量：定义方式如下：#define 符号常量名  所代表的值
+3.变量
+声明固定变量格式：const int max = 100;
+4.运算符：
++ - * / %
+/：除法，两边运算的数据都是整数时，运算的结果也是整数，有一个是浮点数，那么运算结果就是浮点数
+%：要求两侧均为整数
+自增自减运算符：++ --
+5.自动类型转换和强制类型转换：
+自动类型转换：
+（1）必定的转换：char、short——>int、float——>double
+意思是：只要字符型或者短整型数据参与运算必定会转换为int型，float类型参与运算时必定会转换为double类型
+（2）自动进行的转换：int——>unsigned——>long——>double
+例如：一个int数据和一个double数据进行运算时，int数据会自动先转换为double数据，然后再进行运算，最终的结果是double类型
+注：
+（1）当字符型数据转化成整数时，其ASCII码在128——255之间的字符会转化成负数
+（2）float类型转化为int类型时，会截去小数部分
+（3）如果参与混合运算的数据有float型，则其结果一定是double类型
+
+强制类型转换：
+格式：（数据类型名）（表达式）
+例如：（int）（x * 3.14/2）：表示将（x * 3.14/2）的结果转换成int类型
+          （double）d：表示将d的值转化为double类型，d本身的类型不变
+          （int）（x + y）：表示将x+y的运算结果转换成int类型
+          （int）x + y：表示将x的值转换为int型，再与y相加             
+
+
+二.顺序结构
+1.数据输出函数：
+专门用于字符型数据的输入输出函数getchar/putchar , 使用前一定要加头文件<stdio.h> ；
+例如：
+char c;
+c = getchar();
+专门用于字符串数据的输入输出函数 gets / puts ；
+2.printf输出函数的格式说明符
+（1）d 和 i：以带符号的10进制形式输出整数（正数不输出符号）
+%d:最简单的输出方式
+%0md：m表示宽度，宽度不足，则补空格；否则按实际输出。若m前面有0，则用0补；
+（2）c：一字符形式输出，只输出一个字符
+%c
+%mc：与%md同理
+（3）f：以小数形式输出
+%f：整数部分全部输出，小数部分输出6位（四舍五入）；
+%0m.nf：宽度为m，输出n位小数，宽度不足，左端用空格补齐；否则忽略m的限制；加上0的时候以0补空位#
+%m.f：相当于n = 0，不输出小数部分；
+%mf：相当于n = 6，输出6位小数；
+%.nf：整数部分全部输出，小数部分输出n位；
+%.0f：只输出整数部分；
+%—m.nf：输出的数据向左对齐，在右端补空格；
+（4）s：输出字符串
+%s
+%m.ns：m表示宽度，n表示输出字符串的前n个字符，“—”表示左边对齐，
+（5）p：输出一个指针
+
+
+
+三.选择结构
+1.运算符
+!= 不等于  && 与运算   || 或运算  ！非运算
+2.if—— else if——else语句：
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    //根据年龄输出对应的状态
+    int a;
+    scanf("%d",&a);
+    if(a > 0 && a <= 18)
+    {
+        printf("青年人");
+    }
+    else if(a <= 60)
+    {
+        printf("中年人");
+    }
+    else
+    {
+        printf("老年人");
+    }
+    return 0;
+}
+
+3.switch语句：
+注意：case后面的值是表达式的值的可能性
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    //根据数字输出星期几
+    int a;
+    scanf("%d",&a);
+    switch(a)
+    {
+    case 1:
+        printf("星期1");
+        break;
+    case 2:
+        printf("星期2");
+        break;
+    case 3:
+        printf("星期3");
+        break;
+    case 4:
+        printf("星期4");
+        break;
+    case 5:
+        printf("星期5");
+        break;
+    case 6:
+        printf("星期6");
+        break;
+    case 7:
+        printf("星期7");
+        break;
+    default:
+        printf("error");
+    }
+    return 0;
+}
+
+
+
+四.循环语句
+1.注意break和continue语句
+2.三种循环结构
+for循环：
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+    for(int i = 1;i <= 100;i++)
+    {
+        printf("%d ",i);
+    }
+    return 0;
+}
+
+while循环：
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int i = 1;
+    while(i <= 100)
+    {
+        printf("%d ",i);
+        i++;
+    }
+    return 0;
+}
+
+do--while循环：
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int i = 1;
+    do
+    {
+        printf("%d ",i);
+        i++;
+    }while(i <= 100);
+    return 0;
+}
+
+
+五.数组
+1.一维数组的定义
+int a[10];
+2.给一维数组赋初值：
+int a[5] = {1,2,3};这种情况的话缺省的自动赋值为0；
+int a[10] = {0}；全部数组元素为0；
+int a[ ] = {1,2,3,4,5}；这种情况数组的长度默认为5；
+3.二维数组定义
+int a[10][20]；
+4.二维数组初始化：
+（1）分行初始化
+int a[2][3] = { {1,2,3},{4,5,6} }；
+int a[2][3] = {1,2,3,4,5,6};
+这两种方式元素的赋值是一样的
+（2）二维数组初始化时可以不指定一维数组的长度，但是必须指定二维数组的长度
+例如：int a[ ][3] = { {1,2},{3} };
+这个默认一维长度为2
+（3）int a[ ][3] = {1,2,3,4};
+这个默认以为长度为2
+
+5.字符串与字符数组
+（1）字符串末尾均有一个“\0”结束标志
+例如：字符串“hello”是由6个字符构成的，分别是：'h' 、'e' 、'l'、'l'、'o'、'\0'
+（2）C语言没有字符串类型，直接定义字符数组
+（3）一维字符数组的定义
+char str[10];
+char c[5] = { 'h','e','l','l','o'};   这说明c是一个字符数组；
+char c[6] = { 'h','e','l','l','o','\0'};这说明c是一个字符串；
+char c[7] = { 'h','e','l','l','o'}; 这说明c是一个字符串，因为缺省的部分会用'\0'补齐；
+（4）对字符数组按照整个字符串输入输出时，应该用格式符"%s";
+(5)利用gets()函数和puts（）函数进行字符数组的输入输出
+例：
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+    char s[100];
+    gets(s);
+    puts(s);
+    return 0;
+}
+（6）字符串数组：就是二维字符数组
+（7）字符串处理函数
+strlen：测字符串的长度，不包含'\0'
+strcpy(str1,str2)：将str2 拷贝给 str1
+strcmp(str1,str2)：比较两个字符串，str1 = str2，函数返回值0；str1 > str2，函数返回值 > 0，否则函数返回值 < 0
+如果实际应用中只比较字符数组1和字符数组2的前n个字符，应用格式如下：strcmp(str1,str2,n)
+strcat(str1,str2)：将str2 的内容连接在str1的后面，且将结果存放在str1中，如果实际应用中至多将str2 的前n个字符连接在str1的后面，则应用格式如下：strcat(str1,str2,n)
+
+
+
+六.结构体
+1.结构体样例：
+#include <stdio.h>
+#include <stdlib.h>
+struct student
+{
+    char name[10];
+    int num;
+    char sex;
+    int age;
+    float score;
+};
+int main()
+{
+    //赋值
+    struct student s1 = {"xiaoming",1,"男",12,99.9};
+    printf("%d\n",s1.age);
+    printf("%s\n",s1.name);
+    printf("%d\n",s1.num);
+    printf("%.1f\n",s1.score);
+    printf("%c\n",s1.sex);
+    return 0;
+}
+2.结构体可以直接用等号进行一个对另一个的赋值与复制
+3.结构体数组
+#include <stdio.h>
+#include <stdlib.h>
+struct student
+{
+    char name[10];
+    int age;
+};
+int main()
+{
+    //结构体数组
+    struct student arr[3] = {{"zhangsan",21},{"lisi",22},{"wangwu",23}};
+    for(int i = 0;i <= 2;i++)
+    {
+        printf("学生名字是%s，",arr[i].name);
+        printf("年龄是%d岁",arr[i].age);
+        printf("\n");
+    }
+    return 0;
+}
+4.给结构体起一个别名
+typedef struct student
+{
+    char name[10];
+    int age;
+}sss;
+
+
+
+
+
+
+
+
+
+七.函数
+1，基本函数样例：
+#include <stdio.h>
+#include <stdlib.h>
+int add(int a,int b)
+{
+    int s;
+    s = a + b;
+    return s;
+}
+int main()
+{
+    int s,d;
+    scanf("%d%d",&s,&d);
+    int a = add(s,d);
+    printf("%d",a);
+    return 0;
+}
+
+
+继续要写的
+2.数组作为函数参数
+3.指针作为函数的参数
+4.指针
+5.静态与动态分布
+
+八.指针
+#include <stdio.h>
+#include <stdlib.h>
+void huan(int * p1,int* p2)
+{
+    int temp;
+     temp = *p1;
+     *p1 = *p2;
+     *p2 = temp;
+}
+int main()
+{
+    //指针的有关学习
+    //1.概念：指针 = 内存地址
+    //指针的变量定义，指针的类型要和要指向的变量保持一致
+    int a = 1;
+    //在定义的时候加上*
+    //只是为了区分他是一个指针变量，而在之后的应用中他是一个解应用运算符
+    //p保存的是地址，*p解除，所以是a的值
+
+    //2.利用指针修改数据
+    int * p = &a;
+    *p = 200;
+    printf("%d",a);
+    printf("\n");
+    printf("\n");
+
+    //3.指针占用内存的大小跟数据类型是无关的，跟编译器有关；
+    //4.不能把一个数值直接复制给指针
+    //5.指针的第一个作用：操作其他函数中的变量，函数传参，修改主函数的值
+    //注意：因为参数是指针，所以传的时候应该传的变量的地址
+
+    int e = 123,f = 456;
+    huan(&e,&f);
+    printf("e = %d,f = %d\n",e,f);
+    huan(&e,&f);
+    printf("e = %d,f = %d\n",e,f);
+    printf("\n");
+    //6.函数返回多个值：求数组的最大值和最小值
+    //7.可以记录函数的开关状态
+    //8.方便的操作数组和函数
+    //9.指针和一维数组的关系
+    int b[5] = {1,2,3,4,5};
+    int *w = &b[0];
+
+    printf("%p\n",b + 1);
+    printf("%p\n",w + 1);//不加*的话计算机不会认为他是一个指针
+    //这样就相当于一个地址常量 + 1了
+    printf("%d\n",*(w + 1));
+    printf("\n");
+    //10.也可以用指针下标法来遍历数组
+    int c[5] = {1,2,3,4,5};
+    int *p3 = c;
+    for(int i = 0;i < 5;i++)
+    {
+        printf("%d\n",p3[i]);//因为p = a,所以p的下标法和a的下标法是一样的
+    }
+    return 0;
+}
+
+
+
+
+
+九.动态内存分配
+1.malloc（）函数
+
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+    //1.malloc（）函数：申请一段连续的空间
+    //需求：申请一段空间，存储10个int类型的数据
+    //malloc（）函数返回的是这段空间的首地址，所以要用指针变量来接受
+    int *p = malloc(100 * sizeof(int));
+    //括号内表示要申请的空间的大小，单位是字节
+    printf("%p\n",p);
+    //2.赋值
+    //第一种赋值方式
+    for(int i = 0;i < 10;i++)
+    {
+        *(p + i) = (i + 1) * 10;
+    }
+    //第二种赋值方式
+    for(int i = 0;i <= 9;i++)
+    {
+        p[i] = (i + 1) * 10;
+    }
+    //3.遍历
+    for(int i = 0;i <= 9;i++)
+    {
+        //printf("%d ",*(p + i));
+        printf("%d ",p[i]);//两种遍历方式
+    }
+
+}
+
+
+2.calloc()：申请空间+数据初始化
+
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+    //1.calloc（）函数：申请一段连续的空间 + 数据初始化
+    //需求：申请一段空间，存储10个int类型的数据
+
+    int *p = calloc(10,sizeof(int));
+
+    printf("%p\n",p);
+
+    //3.遍历
+    for(int i = 0;i <= 9;i++)
+    {
+        //printf("%d ",*(p + i));
+        printf("%d ",p[i]);//两种遍历方式
+    }
+    //我们可以看到，在不对calloc()进行赋值的时候，遍历出来的值默认为0
+
+}
+
+3.realloc()：修改空间的大小 free():释放空间
+
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+    //1.malloc（）函数：申请一段连续的空间
+    //需求：申请一段空间，存储10个int类型的数据
+    
+    int *p = malloc(100 * sizeof(int));
+    
+    printf("%p\n",p);
+    //2.赋值
+    //第一种赋值方式
+    for(int i = 0;i < 10;i++)
+    {
+        *(p + i) = (i + 1) * 10;
+    }
+    /*第二种赋值方式
+    for(int i = 0;i <= 9;i++)
+    {
+        p[i] = (i + 1) * 10;
+    }
+    */
+    //3.修改空间的大小
+    int *pp = realloc(p,20*sizeof(int));
+    //4.遍历
+    for(int i = 0;i <= 19;i++)
+    {
+        //printf("%d ",*(p + i));
+        printf("%d\n",pp[i]);//两种遍历方式
+    }
+    //修改空间之后，我们发现原来赋值的仍然存在，但是没有进行复制的就会出现乱码
+    
+    //5.释放空间
+    free(pp);//不会有什么打印结果
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
